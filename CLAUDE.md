@@ -53,19 +53,21 @@ momentum-claude-code/
 │   ├── momentum-arquitetura-estado.md
 │   ├── momentum-modelo-matematico.md
 │   ├── momentum-regras-negocio.md
-│   └── DEPLOY-TUTORIAL.md
+│   └── momentum-schema-firestore.md
 └── scripts utilitários (raiz):
-    ├── fix_all.js             ← correção geral (duplicatas, datas, IDs)
-    ├── fill_missing_sessions.js
-    ├── add_tipo_serie_prescricoes.js
-    ├── audit.js               ← auditoria do banco (6 checks)
-    ├── fix_ic.js
-    ├── fix_remaining.js
-    ├── fix_prescricoes.js
-    ├── seed_ic_planejado.js
-    ├── import.js              ← popula exercises com doc id determinístico (.doc(id).set())
-    └── reset_jacqueline.js    ← prescrição prospectiva da primeira aluna real
+    ├── audit.js               ← auditoria do banco (6 checks) · ferramenta recorrente
+    └── reset_jacqueline.js    ← prescrição prospectiva da primeira aluna real · PENDENTE DE REVISÃO,
+                                   não serve como está (ver divergências em momentum-arquitetura-estado.md)
 ```
+
+Limpeza de nov/2026: removidos os scripts de backfill já executados e irrepetíveis (`fix_all.js`,
+`fix_ic.js`, `fix_remaining.js`, `fix_prescricoes.js`, `fill_missing_sessions.js`,
+`seed_ic_planejado.js`, `add_ordem_prescricoes.js`, `add_tipo_serie_prescricoes.js`), o scaffold
+vazio (`public/`, `src/`), uma nota de planejamento obsoleta (`rustling-bouncing-abelson.md`) e,
+em `files/`, versões antigas e análises pontuais sem mais correspondência no banco
+(`index-antigo.html`, `momentum-pt-dashboard_1.html`, `insight_engine_sim.py`,
+`insight_engine_report.md`, `DEPLOY-TUTORIAL.md`). `import.js`, citado aqui antes, já não existe
+no disco. Histórico completo em `backups/` (fora do repo) e no zip de backup da raiz.
 
 Versões antigas (v2, v3, v4, aluno3, _1, _2, _5) existem na pasta mas **não são a referência ativa**. Sempre confirme com João Pedro antes de editar qualquer versão não-canônica.
 
@@ -152,8 +154,9 @@ O app está sendo preparado para a **primeira aluna real**, Jacqueline. Isso mud
 tratar o banco:
 
 - **`prescricoes` foi zerada em out/2026** (decisão do PT): os 10 documentos, incluindo o da
-  Jacqueline. Os outros nove eram retroativos, gerados por `add_tipo_serie_prescricoes.js` a
-  partir de sessões sintéticas que também já não existem.
+  Jacqueline. Os outros nove eram retroativos, gerados por `add_tipo_serie_prescricoes.js`
+  (removido do repo na limpeza de nov/2026) a partir de sessões sintéticas que também já não
+  existem.
   Backups em `backups/`: `prescricoes-2026-10-16.json` (os 10),
   `prescricao-jacqueline-estrutura-validada-2026-10-16.json` (só a dela, **referência da
   estrutura correta**) e `restaurar-prescricoes.js`, que recusa sobrescrever sem `--overwrite`.

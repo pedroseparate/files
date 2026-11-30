@@ -112,18 +112,20 @@ o nome livre da sessão/divisão, definido pelo PT (`"Lower A"`, `"Full B"`, `"T
 | `sessoes.<NomeSessao>.dim_dominante` | Dimensão dominante daquela sessão |
 | `sessoes.<NomeSessao>.notas_pt` | Nota do PT específica daquela sessão prescrita |
 | `sessoes.<NomeSessao>.exercicios[].nome` | Nome do exercício |
-| `sessoes.<NomeSessao>.exercicios[].exercise_id` | Ausente em documentos mais novos (ex: Lower C e Upper C da Jacqueline) — diverge de D3.2; esses docs precisam de backfill de `exercise_id` |
+| `sessoes.<NomeSessao>.exercicios[].exercise_id` | Nos documentos antigos (apagados em out/2026), ficava ausente em alguns dos mais novos (ex: Lower C e Upper C da Jacqueline) — divergia de D3.2. A prescrição nova precisa garantir `exercise_id` em 100% dos exercícios desde a escrita inicial |
 | `sessoes.<NomeSessao>.exercicios[].tipo_serie` | Enum de intenção — ver nota em `sessions`. `volume` aposentado, substituído por `resistencia` |
 | `sessoes.<NomeSessao>.exercicios[].series` | Número de séries prescritas |
 | `sessoes.<NomeSessao>.exercicios[].progressao` | Modelo de progressão daquele exercício |
 | `sessoes.<NomeSessao>.exercicios[].alvo.carga_kg` / `.reps` / `.pse` / `.descanso_s` / `.tut_s` / `.tempo_s` / `.pausa_s` / `.intervalo_s` | Alvo completo por exercício — **esta é a estrutura real de "Treino A/B/C"** que eu não tinha encontrado antes |
 
-**Nuance importante:** pra 9 dos 10 alunos, este documento foi gerado retroativamente por
-`add_tipo_serie_prescricoes.js`, inferindo a prescrição a partir do histórico de sessões já
-executadas — é documentação do que aconteceu, não plano prospectivo. Só o doc da
-**Jacqueline** (`reset_jacqueline.js`, hoje) é prescrição genuína, escrita antes de qualquer
-execução. `fix_prescricoes.js` aplica patches pontuais (capitalização, capping de PSE) — não
-cria documentos.
+**Nuance importante:** dos 10 documentos que existiam antes da zeragem de out/2026, 9 (de 9
+alunos distintos) tinham sido gerados retroativamente por `add_tipo_serie_prescricoes.js`
+(removido do repo na limpeza de nov/2026, preservado no backup), inferindo a prescrição a
+partir do histórico de sessões já executadas — era documentação do que tinha acontecido, não
+plano prospectivo. Só o doc da **Jacqueline** (via `reset_jacqueline.js`, ainda presente e
+pendente de revisão) era prescrição genuína, escrita antes de qualquer execução.
+`fix_prescricoes.js` (também removido) só aplicava patches pontuais nesses docs antigos
+(capitalização, capping de PSE) — não criava documentos.
 
 **Nenhuma tela lê `prescricoes` hoje.** A estrutura existe, o caminho de leitura não.
 
