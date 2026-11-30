@@ -170,7 +170,7 @@ gravarem `scores: 10/10/10` no perfil. Dois defeitos se cancelando não é salva
 chamada passou a ser guardada por `FASE_2_ATIVA = false`.
 
 1. **A infraestrutura de backend já existe — e a função também.** `firebase.json` com runtime nodejs22,
-   `functions/functions_index.js`, `firebase-functions ^4.9`, `DEPLOY-TUTORIAL.md`. **O
+   `functions/functions_index.js`, `firebase-functions ^4.9`. **O
    handoff afirma que esta seria a "primeira dependência de backend do projeto" — está
    incorreto.** É uma função nova num projeto que já deploya.
 2. **A resolução de exercício é por `exercise_id`, não por `nome`.** O handoff do Bloco 1
@@ -486,8 +486,9 @@ Decisão do PT. Removidos **todos os 10**, inclusive o da Jacqueline. Com `sessi
   documento existente sem `--overwrite`. Testado em dry-run antes da exclusão.
 
 Nove dos dez eram retroativos: gerados por `add_tipo_serie_prescricoes.js` a partir de sessões
-sintéticas que também já não existem. O script foi marcado como histórico e proibido de
-re-executar.
+sintéticas que também já não existem. O script já estava marcado como histórico e proibido de
+re-executar, e foi removido do repositório na limpeza de nov/2026 (preservado no zip de backup
+da raiz).
 
 `students` **não** foi tocado — `divisao`, `semanas_total`, `mesociclo_inicio` e
 `progressao_mae` continuam. Consequência registrada: **os 10 alunos têm `progressao_mae` sem
@@ -618,10 +619,10 @@ de deploy. Quebra em deploy futuro sem relação aparente com a mudança.
 `calcChips` (`student_id` + `tipo` + `date`) não estão declarados. Criar junto com a Fase 2 de
 D1.4, não antes — criar o índice sem corrigir a leitura destravaria o segundo defeito.
 
-### Órfãos na raiz do projeto
+### Órfãos na raiz do projeto (removidos)
 
-`public/index.html` e `src/index.ts` não se relacionam a nada do projeto ativo. Possível
-resíduo de `firebase init`. Não tocados.
+`public/index.html` e `src/index.ts` — ambos vazios (0 bytes), resíduo de `firebase init`,
+sem relação com nada do projeto ativo. Removidos na limpeza de nov/2026.
 
 ### Telas e Features Implementadas
 - PT Dashboard v5 com schema correto e layout responsivo
