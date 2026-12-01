@@ -1,6 +1,9 @@
 # Momentum · Decisões Arquiteturais e Estado do Projeto
 **v0.1 · Mar 2026**
 
+**Changelog:**
+- 30/11/2026 — Decisão: v1 opera em modo automático de progressão (ver "Regras de Negócio" e "Pendências Não-Críticas").
+
 Documento de referência para contexto de desenvolvimento. Registra o que já foi decidido (não reproponha), o que está pendente, e o estado atual de implementação.
 
 ---
@@ -50,7 +53,7 @@ Estas decisões foram tomadas após análise e **não devem ser revertidas sem j
 | **Série encerrada = imutável pelo aluno** | PT pode editar via RN 11 com log. Aluno nunca. |
 | **Exercício extra não entra na aderência** | Entra no volume total, componentes calculados, mas `extra=true` exclui da aderência. |
 | **Timeout de sessão: 10 minutos** | Sem interação por 10min → `abandonada`. Tudo calculado com o executado. |
-| **Modo progressão: manual vs automático** | PT configura por microciclo. Manual = PT aprova. Automático = aplica direto. |
+| **Modo progressão: manual vs automático** | PT configura por microciclo. Manual = PT aprova. Automático = aplica direto. **Decisão v1 (30/11/2026):** v1 opera em modo automático. O PT define os exercícios e o tipo de progressão de cada um (`progressao`: carga / volume / estável); o engine aplica a progressão conforme a evolução real do aluno, sem aprovação manual por sessão. Modo manual (PT aprova) e o toggle por microciclo ficam fora da v1 — **[confirmar com João Pedro se o toggle por microciclo é removido ou só adiado]**. `progressao` por exercício continua sendo metadado de intenção (qual variável mexer); o delta é calculado pelo engine a partir do histórico do aluno, não é um valor fixo no documento. |
 
 ### Decisões pré-lançamento Jacqueline (jun/2026)
 
@@ -401,6 +404,16 @@ Com FC fora de CargaNorm, exercícios isolados (Extensora, Flexora, Rosca, Aduto
 | 1RM — normalização | Preparar no banco desde o início para comparabilidade inter-alunos. |
 | Wearables (FC cardíaca) | Reservado para versão premium. Estrutura do modelo já comporta. |
 | Instagram session card | Card de resumo de sessão estilo Strava, glassmorphism, "hemômetro", frase gerada por IA. Feature planejada. |
+
+### Decisão v1 — modo automático de progressão (30/11/2026): pendências abertas
+
+Decorrentes da decisão registrada em "Regras de Negócio" (v1 opera em modo automático). Registradas aqui, não resolvidas:
+
+- **Regra do delta do engine.** Inputs candidatos: reps-alvo batidas, PSE, RIR, tendência relativa ao histórico do próprio aluno (nunca valor absoluto — mesmo princípio de RatioAdaptação). Valores dos incrementos não definidos. Depende de julgamento fisiológico do PT — **em discussão em conversa separada.**
+- **Onde o engine roda.** A Fase 2 de `onSessionWrite` está desligada de propósito (`FASE_2_ATIVA = false`, ver `functions/functions_index.js`) — **não assumir que é o lugar** onde o cálculo de delta vai morar.
+- **Auditabilidade na Tela de Prescrição.** Como exibir a origem de cada progressão (por que o engine decidiu subir, manter ou reduzir) de forma auditável para o PT — alinhado ao princípio estratégico do projeto ("cada output de prescrição deve ser auditável").
+- **`progressao` sem consumidor hoje.** Nenhuma tela ou regra lê o campo `progressao` — ele só é gravado. Consistente com a ressalva já registrada em "Cenários de progressão — registro declarativo" (set/2026).
+- **`progressao_mae.logica_volume` (`carga_primeiro`) — significado a esclarecer.** Além de aparecer duplicado em `students` e `prescricoes` (já registrado nesta seção e em `momentum-schema-firestore.md`), o que "carga primeiro" significa operacionalmente ainda não está definido.
 
 ### ⚠ Escrever a nova prescrição da Jacqueline — bloqueia o lançamento
 
